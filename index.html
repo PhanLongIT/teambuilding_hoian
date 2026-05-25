@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Building Villa Hội An</title>
+  <meta name="description" content="Chương trình Team Building 2 ngày 1 đêm tại The Letter Pool Villa, Hội An – Nghỉ dưỡng, BBQ, hồ bơi, dạo phố cổ. Ngày 30–31/05/2026. Giá 400.000 VNĐ/người." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="img_1_1_Image30.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --teal:       #1eb5a6;
+      --teal-dark:  #0f8a7d;
+      --teal-light: #d4f5f2;
+      --gold:       #d4a017;
+      --gold-light: #fdf3d0;
+      --green:      #2e7d52;
+      --green-light:#e6f4ec;
+      --text:       #1c2b27;
+      --text-muted: #5a6f6b;
+      --bg:         #f7f4ef;
+      --white:      #ffffff;
+      --radius:     16px;
+      --shadow:     0 8px 30px rgba(0,0,0,0.10);
+      --shadow-lg:  0 20px 60px rgba(0,0,0,0.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('img_1_1_Image30.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45);
+      transform: scale(1.05);
+      transition: transform 6s ease;
+    }
+
+    .hero:hover .hero-bg { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(15, 138, 125, 0.35) 0%,
+        rgba(0, 0, 0, 0.30) 50%,
+        rgba(212, 160, 23, 0.20) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 2rem;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.45rem 1.4rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(212,160,23,0.4);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.88);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-dates {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-date-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      padding: 0.9rem 2rem;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero-date-card .icon {
+      font-size: 1.3rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.5);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTION BASE ──────────────────────────── */
+    section {
+      padding: 6rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* ─── SCHEDULE ──────────────────────────────── */
+    .schedule-section {
+      background: var(--white);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .schedule-grid { grid-template-columns: 1fr; }
+    }
+
+    .day-card {
+      background: var(--bg);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .day-header {
+      padding: 1.8rem 2rem;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+    }
+
+    .day-header.day2 {
+      background: linear-gradient(135deg, var(--green) 0%, #1a5c38 100%);
+    }
+
+    .day-number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 0.3rem;
+    }
+
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .day-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-time {
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      height: fit-content;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .timeline-item.day2 .timeline-time {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .timeline-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      padding-top: 0.2rem;
+      font-weight: 400;
+    }
+
+    .timeline-text strong {
+      font-weight: 600;
+    }
+
+    /* ─── TRANSPORT & PRICE ─────────────────────── */
+    .info-section {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, #0a6b60 50%, var(--green) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-section::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .info-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -40px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-card {
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 2.2rem;
+    }
+
+    .info-card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .info-card p {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+    }
+
+    .price-highlight {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 0.6rem;
+      text-shadow: 0 2px 12px rgba(212,160,23,0.4);
+    }
+
+    .price-unit {
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-left: 0.3rem;
+    }
+
+    /* ─── NOT INCLUDED ──────────────────────────── */
+    .not-included-section {
+      background: var(--white);
+    }
+
+    .not-included-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .not-included-grid { grid-template-columns: 1fr; }
+    }
+
+    .not-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.6rem;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+      transition: transform 0.2s;
+    }
+
+    .not-card:hover { transform: translateX(4px); }
+
+    .not-card-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .not-card-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+      padding-top: 0.15rem;
+    }
+
+    /* ─── GALLERY ───────────────────────────────── */
+    .gallery-section {
+      background: var(--bg);
+    }
+
+    .gallery-header {
+      margin-bottom: 3rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item::after {
+      content: '🔍';
+      position: absolute;
+      inset: 0;
+      background: rgba(30,181,166,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover::after { opacity: 1; }
+
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
+
+    .gallery-item:nth-child(1) { height: 280px; }
+    .gallery-item:nth-child(2) { height: 280px; }
+    .gallery-item:nth-child(3) { height: 280px; }
+    .gallery-item:nth-child(4) { height: 280px; }
+    .gallery-item:nth-child(5) { height: 280px; }
+    .gallery-item:nth-child(6) { height: 280px; }
+    .gallery-item:nth-child(7) { height: 280px; }
+    .gallery-item:nth-child(8) { height: 280px; grid-column: span 2; }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      background: linear-gradient(135deg, #0a1a17 0%, #0f2e28 100%);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    footer .footer-sub {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+
+    /* ─── LIGHTBOX ──────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* ─── REVEAL ANIMATION ──────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">✦ The Letter Pool Villa</span>
+      <h1 class="hero-title">
+        Chương Trình<br/><span>Team Building</span><br/>Villa Hội An
+      </h1>
+      <p class="hero-subtitle">Trải nghiệm kỳ nghỉ nhiệt đới tuyệt vời tại phố cổ Hội An</p>
+      <div class="hero-dates">
+        <div class="hero-date-card">
+          <span class="icon">🏖️</span> Ngày 30/05/2026
+        </div>
+        <div class="hero-date-card">
+          <span class="icon">🌅</span> Ngày 31/05/2026
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">Cuộn xuống</div>
+  </section>
+
+  <!-- ═══ SCHEDULE ════════════════════════════════════ -->
+  <section class="schedule-section">
+    <div class="container">
+      <span class="section-label">Lịch trình</span>
+      <h2 class="section-title reveal">Nội dung chương trình</h2>
+      <p class="section-desc reveal reveal-delay-1">Chi tiết lịch trình 2 ngày 1 đêm đầy trải nghiệm khó quên cùng đồng đội.</p>
+
+      <div class="schedule-grid">
+        <!-- Ngày 30/5 -->
+        <div class="day-card reveal reveal-delay-1">
+          <div class="day-header">
+            <div class="day-number">Ngày 1</div>
+            <div class="day-title">Thứ Bảy, 30/05</div>
+          </div>
+          <div class="day-body">
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-time">14:00</span>
+                <span class="timeline-text">Đón khách tại <strong>The Letter Pool Villa</strong> (Hội An)</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">14:10 – 14:30</span>
+                <span class="timeline-text">Ổn định phòng lưu trú</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">14:30 – 16:30</span>
+                <span class="timeline-text">🏊 Nghỉ ngơi, tắm hồ, giao lưu làm quen, chụp ảnh</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">16:30</span>
+                <span class="timeline-text">🔥 Chuẩn bị tiệc BBQ</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">17:30</span>
+                <span class="timeline-text">🍖 Nhập tiệc BBQ</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">19:00</span>
+                <span class="timeline-text">🕊️ Sinh hoạt tự do – dạo phố cổ, cà phê, ...</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">22:00</span>
+                <span class="timeline-text">🥗 Ăn nhẹ tối</span>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-time">22:30</span>
+                <span class="timeline-text">🌙 Nghỉ ngơi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ngày 31/5 -->
+        <div class="day-card reveal reveal-delay-2">
+          <div class="day-header day2">
+            <div class="day-number">Ngày 2</div>
+            <div class="day-title">Chủ nhật, 31/05</div>
+          </div>
+          <div class="day-body">
+            <div class="timeline">
+              <div class="timeline-item day2">
+                <span class="timeline-time">07:30</span>
+                <span class="timeline-text">☕ Ăn sáng & cà phê buổi sáng</span>
+              </div>
+              <div class="timeline-item day2">
+                <span class="timeline-time">08:30</span>
+                <span class="timeline-text">🌿 Tự do khám phá</span>
+              </div>
+              <div class="timeline-item day2">
+                <span class="timeline-time">11:00</span>
+                <span class="timeline-text">👋 Chia tay và kết thúc chương trình</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRANSPORT & PRICE ════════════════════════════ -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <div class="info-card-icon">🛵</div>
+          <h3 class="info-card-title">Phương tiện di chuyển</h3>
+          <p>
+            Tự túc bằng <strong>xe máy</strong><br/><br/>
+            Hoặc thuê xe ô tô chung với giá<br/>
+            <strong style="color:#a8f0e9; font-size:1.2rem;">50.000 VNĐ / người</strong><br/>
+            <span style="font-size:0.85rem; opacity:0.8;">(2 chiều – đi và về)</span>
+          </p>
+        </div>
+        <div class="info-card reveal reveal-delay-1">
+          <div class="info-card-icon">💰</div>
+          <h3 class="info-card-title">Giá tour</h3>
+          <p>Chi phí trọn gói cho toàn bộ chương trình:</p>
+          <div class="price-highlight">400.000 <span class="price-unit">VNĐ / người lớn</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NOT INCLUDED ══════════════════════════════════ -->
+  <section class="not-included-section">
+    <div class="container">
+      <span class="section-label">Lưu ý</span>
+      <h2 class="section-title reveal">Giá tour không bao gồm</h2>
+
+      <div class="not-included-grid">
+        <div class="not-card reveal reveal-delay-1">
+          <span class="not-card-icon">🧾</span>
+          <span class="not-card-text">Thuế VAT</span>
+        </div>
+        <div class="not-card reveal reveal-delay-2">
+          <span class="not-card-icon">👜</span>
+          <span class="not-card-text">Chi tiêu cá nhân của quý khách</span>
+        </div>
+        <div class="not-card reveal reveal-delay-3">
+          <span class="not-card-icon">⚠️</span>
+          <span class="not-card-text">Chi phí phát sinh do quý khách làm mất đồ, hỏng đồ...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══════════════════════════════════════ -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-header">
+        <span class="section-label">Hình ảnh</span>
+        <h2 class="section-title reveal">Một số hình ảnh tại điểm lưu trú</h2>
+        <p class="section-desc reveal reveal-delay-1">The Letter Pool Villa – không gian xanh mát, hồ bơi trong lành giữa lòng phố cổ.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('img_2_2_Image33.jpg')">
+          <img src="img_2_2_Image33.jpg" alt="Hồ bơi nhiệt đới Villa Hội An" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_2_3_Image34.jpg')">
+          <img src="img_2_3_Image34.jpg" alt="Villa nhìn từ hồ bơi" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_1_1_Image30.jpg')">
+          <img src="img_1_1_Image30.jpg" alt="Villa về đêm" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_3_4_Image37.jpg')">
+          <img src="img_3_4_Image37.jpg" alt="Khuôn viên Villa" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_3_5_Image38.jpg')">
+          <img src="img_3_5_Image38.jpg" alt="Không gian nghỉ dưỡng" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_3_6_Image39.jpg')">
+          <img src="img_3_6_Image39.jpg" alt="Khu vực BBQ" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_3_7_Image40.jpg')">
+          <img src="img_3_7_Image40.jpg" alt="Chi tiết Villa" loading="lazy" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('img_4_8_Image43.jpg')">
+          <img src="img_4_8_Image43.jpg" alt="Tiệc BBQ và giao lưu" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">The Letter Pool Villa</div>
+    <div class="footer-sub">Hội An · Quảng Nam · Việt Nam</div>
+    <p>© 2026 Team Building Villa Hội An. Mọi quyền được bảo lưu.</p>
+  </footer>
+
+  <!-- ═══ LIGHTBOX ══════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Đóng">✕</button>
+    <img id="lightbox-img" src="" alt="Hình ảnh Villa" />
+  </div>
+
+  <script>
+    // ── Lightbox ──────────────────────────────
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ── Scroll reveal ─────────────────────────
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
